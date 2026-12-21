@@ -1,0 +1,19 @@
+# Local binary dependencies and artifacts (see DEPENDENCIES.md)
+/deps/*.jar
+/deps/*.aar
+*.apk
+*.idsig
+
+# Build outputs and local signing material
+/build/
+/dist/
+*.p12
+*.pfx
+*.jks
+*.keystore
+__pycache__/
+*.py[cod]
+
+# Local backup snapshots
+*.orig
+*.pre-os3

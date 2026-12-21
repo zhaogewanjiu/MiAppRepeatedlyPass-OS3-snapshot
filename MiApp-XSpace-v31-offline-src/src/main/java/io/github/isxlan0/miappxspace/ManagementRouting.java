@@ -1,0 +1,58 @@
+package io.github.isxlan0.miappxspace;
+
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.os.Binder;
+
+import java.util.Properties;
+
+/** Normalize management launches before resolving an activity in a clone with no settings APK. */
+final class ManagementRouting {
+    static Intent normalize(Intent intent,int launchUser)throws Exception{
+        if(!ManagementIntent.supported(intent))return null;
+        if(launchUser!=0&&!DisplayHooks.isClone(launchUser))return null;
+        int user=ManagementIntent.user(intent,launchUser);
+        if(!DisplayHooks.isClone(user))return null;
+        String pkg=ManagementIntent.packageName(intent);
+        if(pkg==null||!Registry.PACKAGE.matcher(pkg).matches())throw new IllegalArgumentException("Missing managed package");
+        if(ProfileBackend.pm==null)ProfileBackend.pm=ProfileBackend.service("package","android.content.pm.IPackageManager");
+        if(ProfileBackend.ums==null)ProfileBackend.ums=ProfileBackend.service("user","android.os.IUserManager");
+        Properties registry=CloneRegistry.read();ProfileBackend.verify(user,registry);
+        ApplicationInfo app=(ApplicationInfo)Reflect.call(ProfileBackend.pm,"getApplicationInfo",pkg,0L,user);
+        if(app==null||(app.flags&ApplicationInfo.FLAG_INSTALLED)==0)
+            throw new IllegalStateException("Application is not installed for user "+user);
+        return ManagementIntent.withIdentity(intent,user,app.uid);
+    }
+
+    static void install(ClassLoader loader)throws Exception{
+        Class<?> supervisor=HookReflect.findClass("com.android.server.wm.ActivityTaskSupervisor",loader);
+        HookReflect.findAndHookMethod("com.android.server.wm.ActivityStarter$Request",loader,
+            "resolveActivity",supervisor,new HookCallback(){
+                @Override protected void beforeHookedMethod(Param m)throws Throwable{
+                    Intent intent=(Intent)HookReflect.getObjectField(m.thisObject,"intent");
+                    String caller=(String)HookReflect.getObjectField(m.thisObject,"callingPackage");
+                    if(!ManagementIntent.supported(intent))return;
+                    int launchUser=HookReflect.getIntField(m.thisObject,"userId");
+                    if(!ManagementIntent.caller(caller)){
+                        int callerUid=HookReflect.getIntField(m.thisObject,"callingUid");
+                        if(callerUid<0)callerUid=HookReflect.getIntField(m.thisObject,"realCallingUid");
+                        if(callerUid<0)callerUid=Binder.getCallingUid();
+                        int callerUser=ManagementIntent.userOfUid(callerUid);
+                        if(!DisplayHooks.isClone(callerUser)||!java.util.Objects.equals(caller,ManagementIntent.packageName(intent)))return;
+                        // Untrusted extras must not select a different user's permission page.
+                        intent=ManagementIntent.withIdentity(intent,callerUser,callerUid);launchUser=callerUser;
+                    }
+                    long token=Binder.clearCallingIdentity();
+                    try{
+                        Intent corrected=normalize(intent,launchUser);if(corrected==null)return;
+                        HookReflect.setObjectField(m.thisObject,"intent",corrected);
+                        HookReflect.setIntField(m.thisObject,"userId",0);
+                    }catch(Exception error){
+                        // Abort a stale clone request; falling back would edit the owner application.
+                        android.util.Log.e(ProfileHook.TAG,"Clone settings launch refused",error);
+                        m.setThrowable(new IllegalStateException("Cannot resolve clone settings identity",error));
+                    }finally{Binder.restoreCallingIdentity(token);}
+                }
+            });
+    }
+}
