@@ -1,8 +1,8 @@
-# Binary dependencies and artifacts excluded from the source repository
+# 未提交到源码仓库的二进制依赖和产物
 
-The GitHub source candidate intentionally excludes JAR/AAR/APK binaries. The original local package contains the files below. Before any public redistribution, confirm each file's source and redistribution terms; the project MIT license does not by itself cover third-party SDK or R8 binaries.
+本 GitHub 源码仓库有意排除 JAR/AAR/APK 二进制文件。原本地包包含下表所列文件。公开再分发前，应先确认每个文件的来源和再分发条件；本项目的 MIT 许可证本身并不自动覆盖第三方 SDK 或 R8 二进制文件。
 
-| Path in original package | Bytes | SHA-256 |
+| 原包内路径 | 字节数 | SHA-256 |
 |---|---:|---|
 | `deps/android-api35.jar` | 27092450 | `4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b` |
 | `deps/android-classes.jar` | 4236962 | `3333588d26fedb3b30c0ab91a0b608bfceb3a08090d3c2d0945342cb3c55b455` |

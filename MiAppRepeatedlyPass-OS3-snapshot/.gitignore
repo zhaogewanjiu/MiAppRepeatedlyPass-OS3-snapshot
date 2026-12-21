@@ -51,6 +51,6 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 
-# Local backup snapshots
+# 本地备份快照
 *.orig
 *.pre-os3

@@ -1,6 +1,6 @@
-> **Fork / snapshot notice (2026-12-21)**
+> **分支 / 快照说明（2026-12-21）**
 >
-> This repository candidate is a locally modified HyperOS 3 snapshot based on [isxlan0/MiAppRepeatedlyPass](https://github.com/isxlan0/MiAppRepeatedlyPass), not an unmodified upstream mirror. Against upstream `main` tree `ad0f77d793309d0f944b6ffe5b58f444c0c94c4f` checked on 2026-12-21, 18 of 146 common files differ. Backup files (`*.orig`, `*.pre-os3`) from the source package were excluded from this cleaned upload candidate. The original upstream README follows.
+> 本目录是基于 [isxlan0/MiAppRepeatedlyPass](https://github.com/isxlan0/MiAppRepeatedlyPass) 的本地修改版 HyperOS 3 快照，不是未经修改的上游镜像。2026-12-21 核对时，上游 `main` 的 tree 为 `ad0f77d793309d0f944b6ffe5b58f444c0c94c4f`；146 个共同文件中有 18 个内容不同。原包中的备份文件（`*.orig`、`*.pre-os3`）已从这份清理版中排除。以下为原上游 README。
 
 ---
 

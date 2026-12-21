@@ -1,10 +1,10 @@
-# Local binary dependencies and artifacts (see DEPENDENCIES.md)
+# 本地二进制依赖和产物（见 DEPENDENCIES.md）
 /deps/*.jar
 /deps/*.aar
 *.apk
 *.idsig
 
-# Build outputs and local signing material
+# 构建产物和本地签名材料
 /build/
 /dist/
 *.p12
@@ -14,6 +14,6 @@
 __pycache__/
 *.py[cod]
 
-# Local backup snapshots
+# 本地备份快照
 *.orig
 *.pre-os3

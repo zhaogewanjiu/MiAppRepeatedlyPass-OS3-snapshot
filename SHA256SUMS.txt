@@ -1,8 +1,8 @@
-46e96aca3378331e6ab58ec0ab35dcb990ea26a1ca3379226655b8ec89d590b9  ./MiApp-XSpace-v31-offline-src/.gitignore
-3dc69c99954100cf85115f1430bfd059f1ee5323205cdfc733bc3cc77806bc74  ./MiApp-XSpace-v31-offline-src/DEPENDENCIES.md
+15204381065e10b0a1f7061110ee74a81ba68328073bc15a4fed6eb8fff4bc63  ./MiApp-XSpace-v31-offline-src/.gitignore
+d24b29b9c911b21ddbdf059401e99e32fa01c7705253385233c27437b04bb04e  ./MiApp-XSpace-v31-offline-src/DEPENDENCIES.md
 f33b8fe1f395e0058790562c1639532742e3e9cceda950ddf70a396b7d2f0a07  ./MiApp-XSpace-v31-offline-src/LICENSE
-7656313ff9ba888bf807b6a5ec00a428681d5e1097c0b5a084d39aeae375009b  ./MiApp-XSpace-v31-offline-src/README.md
-12faad67544e74aa07a3935cb0b897822cf65694f96b3f15de5b2647417ee063  ./MiApp-XSpace-v31-offline-src/SHA256SUMS.txt
+b170b7590fb91d03cb8597cebcdd3e185ef97410d82241ee6ba14062453dd767  ./MiApp-XSpace-v31-offline-src/README.md
+9df124f275a33cedc678e8ae59e7d246c985be2b38f4f9e2f638048d03a36871  ./MiApp-XSpace-v31-offline-src/SHA256SUMS.txt
 2ab55503500171e2313257d9727bbc91ba20d97f854f53607f8f9f0ba8656959  ./MiApp-XSpace-v31-offline-src/build-tools/build_os3.py
 7dc8c07b673fb506e2661459b546e78f871b08bb5f4c16a5714f3b7a9f7e6f2f  ./MiApp-XSpace-v31-offline-src/build.py
 bb0680cbbbc6d62ad5c20227a7b277ec99c6a3a89fb3f611dfc5340cb941d0b2  ./MiApp-XSpace-v31-offline-src/src/main/AndroidManifest.xml
@@ -83,11 +83,11 @@ da505c3521c11226aa81eeef5db2ac78d87601395330f2563601267ad775be96  ./MiAppRepeate
 82eaa879f69b7719ee86e08145eaedf38cc681ee45f909fc7c6697c65f079680  ./MiAppRepeatedlyPass-OS3-snapshot/.github/ISSUE_TEMPLATE/bug错误报告.md
 7aa1567bdc583d5edad676f06970b682c514d59f9b1182cd9ffba82cdf19fc4f  ./MiAppRepeatedlyPass-OS3-snapshot/.github/ISSUE_TEMPLATE/功能需求.md
 0d0a8f4e88fdb3fa079fe4c2947987eccb410a31a2e7d0877b04736a803ba9ef  ./MiAppRepeatedlyPass-OS3-snapshot/.github/workflows/build.yml
-d749a9b79ff9ad18d63b8a6662eb3b231f6227ec84fc8a585fd8cf9694ccf22f  ./MiAppRepeatedlyPass-OS3-snapshot/.gitignore
+eeecebe8e28dce0832741a0b97867ce25627f2efd875af09763c6bf50c2c9857  ./MiAppRepeatedlyPass-OS3-snapshot/.gitignore
 5ccd8641ece17614a06e1e3d8309cad0aae5f79bb11c35f152607ecabc03c1a2  ./MiAppRepeatedlyPass-OS3-snapshot/CHANGELOG.md
 f33b8fe1f395e0058790562c1639532742e3e9cceda950ddf70a396b7d2f0a07  ./MiAppRepeatedlyPass-OS3-snapshot/LICENSE
-b6be79ce823281704c18390b12263491ab161e0f5796546d3d2d848ccd70cd03  ./MiAppRepeatedlyPass-OS3-snapshot/README.md
-81b800e94ae56e1fb898b9c8af7312c5d598b4959e3e0b5e6e3eedab740e26db  ./MiAppRepeatedlyPass-OS3-snapshot/SHA256SUMS.txt
+f8ae17653478dd7e6a982a15d22cbc90efef4f8fe83e1baec6b6fdb5d73c4300  ./MiAppRepeatedlyPass-OS3-snapshot/README.md
+5ae143743aabdd79b764f9f1a0b19ddeeebc4063f330f69baa9825b0d1632317  ./MiAppRepeatedlyPass-OS3-snapshot/SHA256SUMS.txt
 7ae862a64c9a2df8144c2ceae2d62fdc8116f5ae337df023670ff024dc48775c  ./MiAppRepeatedlyPass-OS3-snapshot/build.py
 cd4b995567514bcd6b15226a1477d78f764b234a521def1ed512f225de53b667  ./MiAppRepeatedlyPass-OS3-snapshot/build_native.py
 bc1db36d62ddbd6825e3b1212f18ee751ae8a023500f24844b2a78a0330a5316  ./MiAppRepeatedlyPass-OS3-snapshot/ci/ActivationStatusTest.java
@@ -226,4 +226,4 @@ bfc0d7e23cb783b88cc5c4451243ffb59c7e7f411a9efa14b29f1b5098c4dbac  ./MiAppRepeate
 0a7822b9c9059522c3092f804d0704a11af702234deef99c3642d6e3e65165da  ./MiAppRepeatedlyPass-OS3-snapshot/src/native/runtime_titles.cpp
 d05fa34f78e853ad07bf2544ef3471a660649fa7be3bff92dc6d68b7e744d06d  ./MiAppRepeatedlyPass-OS3-snapshot/src/native/rust_entry.h
 5bddeda291a8a2c00107e40c7a4d712920f346c0bda094268a6ecf2ff520e29a  ./MiAppRepeatedlyPass-OS3-snapshot/src/native/security_badge.cpp
-7023b94fcd373b6694e9cbbc750af6998e0ec357cfa2cb36abe26108e4f871f9  ./README.md
+fb889ac684a49ac8da1a62777f624df68dbab761be7a2a943794821ea10b7aba  ./README.md
